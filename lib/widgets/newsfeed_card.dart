@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
@@ -31,7 +31,15 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Icon(Icons.person),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(18),
+                  backgroundColor: const Color(0xFFE7F3FF),
+                  child: Icon(
+                    Icons.person,
+                    size: ScreenUtil().setSp(24),
+                    color: fbPrimary,
+                  ),
+                ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -86,48 +94,54 @@ class NewsFeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton.icon(
-                  onPressed: () {
-                    print('Liked');
-                  },
+                  onPressed: () {},
                   icon: const Icon(
                     Icons.thumb_up,
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                   label: CustomFont(
                     text: numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
                   icon: const Icon(
                     Icons.comment,
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                   label: CustomFont(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
                   icon: const Icon(
                     Icons.redo,
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                   label: CustomFont(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: fbDarkPrimary,
                   ),
                 ),
               ],
             ),
             Row(
               children: [
-                Icon(Icons.person),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(12),
+                  backgroundColor: const Color(0xFFE7F3FF),
+                  child: Icon(
+                    Icons.person,
+                    size: ScreenUtil().setSp(16),
+                    color: fbPrimary,
+                  ),
+                ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
