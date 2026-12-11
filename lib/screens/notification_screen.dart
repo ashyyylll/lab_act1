@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../constants.dart';
-import '../widgets/custom_font.dart';
+
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -29,35 +28,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, _) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return ListTile(
-            leading: Icon(
-              Icons.person,
-              size: ScreenUtil().setSp(36),
-              color: fbPrimary,
-            ),
-            title: CustomFont(
-              text: item['name']!,
-              fontSize: ScreenUtil().setSp(16),
-              color: Colors.black,
-              fontWeight: FontWeight.bold,
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomFont(
-                  text: 'Posted: ${item['post']}',
-                  fontSize: ScreenUtil().setSp(13),
-                  color: Colors.black87,
-                ),
-                CustomFont(
-                  text: item['description']!,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey,
-                  fontStyle: FontStyle.italic,
-                ),
-              ],
-            ),
-            trailing: const Icon(Icons.more_horiz),
+          return CustomInfo(
+            name: item['name']!,
+            description: 'Posted: ${item['post']} - ${item['description']}',
+            assetImage: index.isEven ? 'assets/images/damby.jpeg' : null,
+            networkImage: index.isOdd
+                ? 'https://i.pravatar.cc/150?img=${index + 1}'
+                : null,
           );
         },
       ),

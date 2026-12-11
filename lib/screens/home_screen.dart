@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -30,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return 'Profile';
       case 0:
       default:
-        return 'Peysbok'; 
+        return 'Peysbok';
     }
   }
 
@@ -52,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: <Widget>[
           NewsFeedScreen(),
           const NotificationScreen(),
-          _buildProfileView(),
+          const ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -71,75 +73,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
       ),
-    );
-  }
-
-  Widget _buildProfileView() {
-    return ListView(
-      children: [
-        Container(
-          height: ScreenUtil().setHeight(120),
-          color: const Color(0xFFE7F3FF),
-          alignment: Alignment.bottomCenter,
-          child: Transform.translate(
-            offset: Offset(0, ScreenUtil().setHeight(35)),
-            child: CircleAvatar(
-              radius: ScreenUtil().setSp(42),
-              backgroundColor: Colors.white,
-              child: CircleAvatar(
-                radius: ScreenUtil().setSp(38),
-                backgroundColor: fbLightPrimary,
-                backgroundImage: const AssetImage('assets/images/damby.jpeg'),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(height: ScreenUtil().setHeight(48)),
-        CustomFont(
-          text: 'Damby',
-          fontSize: ScreenUtil().setSp(22),
-          color: Colors.black,
-          fontWeight: FontWeight.bold,
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: ScreenUtil().setHeight(6)),
-        CustomFont(
-          text: 'Mobile App Development Student',
-          fontSize: ScreenUtil().setSp(14),
-          color: Colors.grey,
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: ScreenUtil().setHeight(24)),
-        const Divider(height: 1),
-        ListTile(
-          leading: const Icon(Icons.grid_view, color: fbPrimary),
-          title: CustomFont(
-            text: 'Posts',
-            fontSize: ScreenUtil().setSp(15),
-            color: Colors.black,
-          ),
-          trailing: const Icon(Icons.chevron_right),
-        ),
-        const Divider(height: 1),
-        ListTile(
-          leading: const Icon(Icons.photo_library, color: fbPrimary),
-          title: CustomFont(
-            text: 'Photos',
-            fontSize: ScreenUtil().setSp(15),
-            color: Colors.black,
-          ),
-          trailing: const Icon(Icons.chevron_right),
-        ),
-        const Divider(height: 1),
-      ],
     );
   }
 
