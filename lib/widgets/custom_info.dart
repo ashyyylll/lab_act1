@@ -18,13 +18,29 @@ class CustomInfo extends StatelessWidget {
     this.networkImage,
   });
 
+  Widget _fallbackAvatar() {
+    return CircleAvatar(
+      radius: ScreenUtil().setSp(18),
+      backgroundColor: fbLightPrimary,
+      child: const Icon(Icons.person, color: Colors.white),
+    );
+  }
+
   Widget _buildAvatar() {
     if (assetImage != null && assetImage!.isNotEmpty) {
       return CircleAvatar(
         radius: ScreenUtil().setSp(18),
         backgroundColor: fbLightPrimary,
-        backgroundImage: AssetImage(assetImage!),
-        onBackgroundImageError: (_, _) {},
+        child: ClipOval(
+          child: Image.asset(
+            assetImage!,
+            width: ScreenUtil().setSp(36),
+            height: ScreenUtil().setSp(36),
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) =>
+                const Icon(Icons.person, color: Colors.white),
+          ),
+        ),
       );
     }
 
@@ -32,17 +48,20 @@ class CustomInfo extends StatelessWidget {
       return CircleAvatar(
         radius: ScreenUtil().setSp(18),
         backgroundColor: fbLightPrimary,
-        backgroundImage: NetworkImage(networkImage!),
-        onBackgroundImageError: (_, _) {},
-        child: const Icon(Icons.person, color: Colors.white),
+        child: ClipOval(
+          child: Image.network(
+            networkImage!,
+            width: ScreenUtil().setSp(36),
+            height: ScreenUtil().setSp(36),
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) =>
+                const Icon(Icons.person, color: Colors.white),
+          ),
+        ),
       );
     }
 
-    return CircleAvatar(
-      radius: ScreenUtil().setSp(18),
-      backgroundColor: fbLightPrimary,
-      child: const Icon(Icons.person, color: Colors.white),
-    );
+    return _fallbackAvatar();
   }
 
   @override

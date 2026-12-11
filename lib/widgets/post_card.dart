@@ -11,6 +11,8 @@ class PostCard extends StatelessWidget {
   final int numOfLikes;
   final String? imageUrl;
   final String? assetImage;
+  final String? avatarImage;
+  final String? avatarUrl;
   final bool showAvatar;
 
   const PostCard({
@@ -20,6 +22,8 @@ class PostCard extends StatelessWidget {
     this.numOfLikes = 0,
     this.imageUrl,
     this.assetImage,
+    this.avatarImage,
+    this.avatarUrl,
     this.showAvatar = true,
     required this.date,
   });
@@ -52,6 +56,43 @@ class PostCard extends StatelessWidget {
     );
   }
 
+  Widget _buildAvatar() {
+    final size = ScreenUtil().setSp(36);
+    final fallback = Icon(
+      Icons.person,
+      size: ScreenUtil().setSp(24),
+      color: fbPrimary,
+    );
+    final asset = avatarImage;
+    final network = avatarUrl;
+
+    if (asset != null && asset.isNotEmpty) {
+      return ClipOval(
+        child: Image.asset(
+          asset,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback,
+        ),
+      );
+    }
+
+    if (network != null && network.isNotEmpty) {
+      return ClipOval(
+        child: Image.network(
+          network,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback,
+        ),
+      );
+    }
+
+    return fallback;
+  }
+
   @override
   Widget build(BuildContext context) {
     final hasImage =
@@ -71,11 +112,7 @@ class PostCard extends StatelessWidget {
                   CircleAvatar(
                     radius: ScreenUtil().setSp(18),
                     backgroundColor: const Color(0xFFE7F3FF),
-                    child: Icon(
-                      Icons.person,
-                      size: ScreenUtil().setSp(24),
-                      color: fbPrimary,
-                    ),
+                    child: _buildAvatar(),
                   ),
                 if (showAvatar) SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(

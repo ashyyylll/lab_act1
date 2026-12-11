@@ -31,10 +31,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
           return CustomInfo(
             name: item['name']!,
             description: 'Posted: ${item['post']} - ${item['description']}',
-            assetImage: index.isEven ? 'assets/images/damby.jpeg' : null,
-            networkImage: index.isOdd
-                ? 'https://i.pravatar.cc/150?img=${index + 1}'
-                : null,
           );
         },
       ),

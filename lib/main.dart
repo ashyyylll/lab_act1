@@ -4,10 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '/screens/home_screen.dart';
 import '/screens/newsfeed_screen.dart';
 
-void main() => runApp(const RoblesFacebook());
+void main() => runApp(const DambyPeysbok());
 
-class RoblesFacebook extends StatelessWidget {
-  const RoblesFacebook({super.key});
+class DambyPeysbok extends StatelessWidget {
+  const DambyPeysbok({super.key});
 
   @override
   Widget build(BuildContext context) {

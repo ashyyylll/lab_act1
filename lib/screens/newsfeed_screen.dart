@@ -6,8 +6,8 @@ class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
 
   static const List<String> _userNames = [
-    'Cyrus Robles',
-    'Roben Juanatas',
+    'Porman',
+    'Inday',
     'Justin Sala',
     'Dash Dash',
     'Gervy Gundang',
@@ -25,7 +25,7 @@ class NewsFeedScreen extends StatelessWidget {
       'postContent': index == 0
           ? 'Kamusta'
           : index == 1
-          ? 'Kicking off the holiday season with ICpEP-NCR!'
+          ? 'Hello Porman'
           : 'Post update number ${index + 1}',
       'numOfLikes': (index + 1) * 50,
       'date': 'December ${index + 1}, 2026',
@@ -44,9 +44,12 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: post['postContent'] as String,
           numOfLikes: post['numOfLikes'] as int,
           date: post['date'] as String,
-          assetImage: post['hasImage'] as bool
+          assetImage: index == 1
+              ? 'assets/images/inday.jpeg'
+              : post['hasImage'] as bool
               ? 'assets/images/damby.jpeg'
               : null,
+          avatarImage: index == 1 ? 'assets/images/inday.jpeg' : null,
         );
       },
     );

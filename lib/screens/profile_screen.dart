@@ -17,7 +17,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
-  static const String profileName = 'Damby Beldua';
+  static const String profileName = 'Damby';
   static const int followers = 1280;
   static const int following = 342;
 
@@ -40,26 +40,34 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Column(
       children: [
         SizedBox(
-          height: ScreenUtil().setHeight(270),
+          height: ScreenUtil().setHeight(310),
           child: Column(
             children: [
-              Container(
+              SizedBox(
                 height: ScreenUtil().setHeight(120),
-                color: const Color(0xFFE7F3FF),
-                alignment: Alignment.bottomCenter,
-                child: Transform.translate(
-                  offset: Offset(0, ScreenUtil().setHeight(35)),
-                  child: CircleAvatar(
-                    radius: ScreenUtil().setSp(42),
-                    backgroundColor: Colors.white,
-                    child: CircleAvatar(
-                      radius: ScreenUtil().setSp(38),
-                      backgroundColor: fbLightPrimary,
-                      backgroundImage: const AssetImage(
-                        'assets/images/damby.jpeg',
+                child: Stack(
+                  fit: StackFit.expand,
+                  clipBehavior: Clip.none,
+                  children: [
+                    Image.asset('assets/images/damby.jpeg', fit: BoxFit.cover),
+                    const ColoredBox(color: Color(0x180167F8)),
+                    Positioned(
+                      bottom: -ScreenUtil().setHeight(35),
+                      left: 0,
+                      right: 0,
+                      child: CircleAvatar(
+                        radius: ScreenUtil().setSp(42),
+                        backgroundColor: Colors.white,
+                        child: CircleAvatar(
+                          radius: ScreenUtil().setSp(38),
+                          backgroundColor: fbLightPrimary,
+                          backgroundImage: const AssetImage(
+                            'assets/images/damby.jpeg',
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ),
               SizedBox(height: ScreenUtil().setHeight(48)),
@@ -124,6 +132,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     date: 'December 11, 2026',
                     numOfLikes: 120,
                     assetImage: 'assets/images/damby.jpeg',
+                    avatarImage: 'assets/images/damby.jpeg',
                   ),
                 ],
               ),
