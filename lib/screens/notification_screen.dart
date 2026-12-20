@@ -28,9 +28,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, _) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return CustomInfo(
+          return CustomInformation(
             name: item['name']!,
-            description: 'Posted: ${item['post']} - ${item['description']}',
+            post: item['post']!,
+            description: item['description']!,
+            date: 'December 2026',
+            profileAssetImage: index == 0 ? 'assets/images/inday.jpeg' : null,
           );
         },
       ),

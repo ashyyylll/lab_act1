@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_font.dart';
 
 class PostCard extends StatelessWidget {
@@ -99,104 +100,123 @@ class PostCard extends StatelessWidget {
         (assetImage != null && assetImage!.isNotEmpty) ||
         (imageUrl != null && imageUrl!.isNotEmpty);
 
-    return Card(
-      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (showAvatar)
-                  CircleAvatar(
-                    radius: ScreenUtil().setSp(18),
-                    backgroundColor: const Color(0xFFE7F3FF),
-                    child: _buildAvatar(),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (context) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes,
+              assetImage: assetImage,
+              imageUrl: imageUrl,
+              profileAssetImage: avatarImage,
+              profileImageUrl: avatarUrl,
+            ),
+          ),
+        );
+      },
+      child: Card(
+        margin: EdgeInsets.all(ScreenUtil().setSp(10)),
+        child: Padding(
+          padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  if (showAvatar)
+                    CircleAvatar(
+                      radius: ScreenUtil().setSp(18),
+                      backgroundColor: const Color(0xFFE7F3FF),
+                      child: _buildAvatar(),
+                    ),
+                  if (showAvatar) SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomFont(
+                          text: userName,
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Row(
+                          children: [
+                            CustomFont(
+                              text: date,
+                              fontSize: ScreenUtil().setSp(12),
+                              color: Colors.grey,
+                            ),
+                            SizedBox(width: ScreenUtil().setWidth(3)),
+                            Icon(
+                              Icons.public,
+                              color: Colors.grey,
+                              size: ScreenUtil().setSp(15),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                if (showAvatar) SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomFont(
-                        text: userName,
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      Row(
-                        children: [
-                          CustomFont(
-                            text: date,
-                            fontSize: ScreenUtil().setSp(12),
-                            color: Colors.grey,
-                          ),
-                          SizedBox(width: ScreenUtil().setWidth(3)),
-                          Icon(
-                            Icons.public,
-                            color: Colors.grey,
-                            size: ScreenUtil().setSp(15),
-                          ),
-                        ],
-                      ),
-                    ],
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              CustomFont(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
+              if (hasImage) ...[
+                SizedBox(height: ScreenUtil().setHeight(8)),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    height: ScreenUtil().setHeight(180),
+                    width: double.infinity,
+                    child: _buildPostImage(),
                   ),
                 ),
-                const Icon(Icons.more_horiz),
               ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomFont(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            if (hasImage) ...[
-              SizedBox(height: ScreenUtil().setHeight(8)),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: SizedBox(
-                  height: ScreenUtil().setHeight(180),
-                  width: double.infinity,
-                  child: _buildPostImage(),
-                ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.thumb_up, color: fbDarkPrimary),
+                    label: CustomFont(
+                      text: numOfLikes.toString(),
+                      fontSize: ScreenUtil().setSp(12),
+                      color: fbDarkPrimary,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.comment, color: fbDarkPrimary),
+                    label: CustomFont(
+                      text: 'Comment',
+                      fontSize: ScreenUtil().setSp(12),
+                      color: fbDarkPrimary,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.redo, color: fbDarkPrimary),
+                    label: CustomFont(
+                      text: 'Share',
+                      fontSize: ScreenUtil().setSp(12),
+                      color: fbDarkPrimary,
+                    ),
+                  ),
+                ],
               ),
             ],
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.thumb_up, color: fbDarkPrimary),
-                  label: CustomFont(
-                    text: numOfLikes.toString(),
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.comment, color: fbDarkPrimary),
-                  label: CustomFont(
-                    text: 'Comment',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.redo, color: fbDarkPrimary),
-                  label: CustomFont(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
