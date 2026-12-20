@@ -39,4 +39,29 @@ void main() {
       expect(find.text('13'), findsOneWidget);
     },
   );
+
+  testWidgets('post card accepts a comment and shows it in View comments', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _testApp(
+        const PostCard(
+          userName: 'Test User',
+          postContent: 'A test post',
+          date: 'December 20, 2026',
+          numOfLikes: 12,
+        ),
+      ),
+    );
+
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('View comments'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Nice post!');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pump();
+
+    expect(find.text('Nice post!'), findsOneWidget);
+    expect(find.text('View comments (1)'), findsOneWidget);
+  });
 }

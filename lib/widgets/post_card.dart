@@ -215,9 +215,116 @@ class PostCard extends StatelessWidget {
                   ),
                 ],
               ),
+              const _PostComments(),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _PostComments extends StatefulWidget {
+  const _PostComments();
+
+  @override
+  State<_PostComments> createState() => _PostCommentsState();
+}
+
+class _PostCommentsState extends State<_PostComments> {
+  final TextEditingController _commentController = TextEditingController();
+  final List<String> _comments = [];
+  bool _showComments = false;
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    super.dispose();
+  }
+
+  void _submitComment(String value) {
+    final comment = value.trim();
+    if (comment.isEmpty) return;
+
+    setState(() {
+      _comments.add(comment);
+      _showComments = true;
+    });
+    _commentController.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: ScreenUtil().setHeight(4)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.person,
+                color: fbDarkPrimary,
+                size: ScreenUtil().setSp(18),
+              ),
+              SizedBox(width: ScreenUtil().setWidth(8)),
+              Expanded(
+                child: TextField(
+                  controller: _commentController,
+                  onSubmitted: _submitComment,
+                  textInputAction: TextInputAction.send,
+                  decoration: InputDecoration(
+                    hintText: 'Write a comment...',
+                    isDense: true,
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: ScreenUtil().setWidth(12),
+                      vertical: ScreenUtil().setHeight(8),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                _showComments = !_showComments;
+              });
+            },
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: CustomFont(
+              text:
+                  'View comments${_comments.isEmpty ? '' : ' (${_comments.length})'}',
+              fontSize: ScreenUtil().setSp(12),
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          if (_showComments)
+            ..._comments.map(
+              (comment) => Padding(
+                padding: EdgeInsets.only(
+                  left: ScreenUtil().setWidth(28),
+                  bottom: ScreenUtil().setHeight(4),
+                ),
+                child: CustomFont(
+                  text: comment,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.black,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
